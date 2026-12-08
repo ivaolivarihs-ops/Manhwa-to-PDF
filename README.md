@@ -16,10 +16,13 @@ on your phone and saves one scrollable PDF (Chapter 1 first) to **Downloads/Manh
    on the `main` branch.
 3. Open the **Actions** tab. The workflow **Build Android APK** starts by itself (about 3-6 minutes).
    You can also start it by hand: Actions > Build Android APK > **Run workflow**.
-4. When it shows a green check, open that run and download **ManhwaToPDF-debug-apk** from the
-   *Artifacts* section at the bottom. Unzip it to get `app-debug.apk`.
+4. When it shows a green check, go to the repo's **Releases** section (right sidebar on the main page)
+   and download **ManhwaToPDF.apk** from the **Latest APK** release. No unzipping needed.
+   (It is also available as an artifact on the workflow run page.)
 5. Send the APK to your phone, open it, and allow **Install unknown apps** when asked.
    Allow notifications when the app asks.
+
+The workflow uses only Node 24-based actions (checkout v6, setup-java v5, setup-gradle v6, upload-artifact v6).
 
 ### If the `.github` folder did not upload
 Some browsers skip folders that start with a dot. On GitHub use **Add file > Create new file**,
