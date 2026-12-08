@@ -1,15 +1,41 @@
-# Manhwa to PDF for Android
+# Manhwa to PDF (Android)
 
-Native Kotlin and Jetpack Compose app based on the Android project supplied for this task. It accepts a WP-Manga series URL or a single chapter URL, downloads panels in reading order, and saves the PDF to `Downloads/ManhwaPDFs`.
+Paste a MangaRead / WP-Manga series link (or a single chapter link). The app downloads every panel
+on your phone and saves one scrollable PDF (Chapter 1 first) to **Downloads/ManhwaPDFs**.
 
-## Build an installable APK
+- Android 10 or newer
+- Download keeps running with the screen off (foreground service + notification with a Cancel button)
+- Share a link from your browser to this app and the URL box fills in automatically
+- Optional start / end chapter and panel width (default 800 px)
 
-1. Install Android Studio with Android SDK Platform 35 and JDK 17.
-2. Open this project folder in Android Studio and let Gradle sync.
-3. Select **Build > Build Bundle(s) / APK(s) > Build APK(s)**.
-4. Install `app/build/outputs/apk/debug/app-debug.apk` on your phone.
-5. Allow notifications when prompted so the foreground download progress can be shown.
+## Get the APK with GitHub (no Android Studio needed)
 
-The included GitHub Actions workflow builds `app-debug.apk` on a push to the `main` or `master` branch, or when run manually. GitHub creates the downloadable artifact after that workflow finishes.
+1. Create a free account at github.com and make a **new repository** (any name, Public or Private).
+2. Upload everything from this folder to the repo. On the repo page choose
+   **Add file > Upload files**, drag in all the files and folders, then **Commit changes**
+   on the `main` branch.
+3. Open the **Actions** tab. The workflow **Build Android APK** starts by itself (about 3-6 minutes).
+   You can also start it by hand: Actions > Build Android APK > **Run workflow**.
+4. When it shows a green check, open that run and download **ManhwaToPDF-debug-apk** from the
+   *Artifacts* section at the bottom. Unzip it to get `app-debug.apk`.
+5. Send the APK to your phone, open it, and allow **Install unknown apps** when asked.
+   Allow notifications when the app asks.
 
-This project has no signing key. The debug APK is installable by sideloading; create a signed release build in Android Studio for distribution through an app store.
+### If the `.github` folder did not upload
+Some browsers skip folders that start with a dot. On GitHub use **Add file > Create new file**,
+type `.github/workflows/build-apk.yml` as the file name, and paste the contents of
+`.github/workflows/build-apk.yml` from this zip.
+
+### If the build fails
+Open the failed run, click the red step, copy the error lines, and send them to whoever is helping you.
+
+## Build locally instead
+
+Open this folder in Android Studio (JDK 17, Android SDK Platform 35), let Gradle sync, then
+**Build > Build Bundle(s) / APK(s) > Build APK(s)**. The APK is at
+`app/build/outputs/apk/debug/app-debug.apk`.
+
+Note: the Gradle wrapper jar is not included. The GitHub workflow installs Gradle 8.10.2 itself and
+Android Studio downloads it from `gradle/wrapper/gradle-wrapper.properties`.
+
+The APK is a debug build, which is fine for installing on your own phone.
